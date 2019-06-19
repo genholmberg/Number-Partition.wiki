@@ -12,14 +12,15 @@ The GA was run with all default input parameters, the population size, the numbe
 The encoded binary strings  are also called chromosomes. The chromosome holds an attribute called fitness. The fitness for a chromosome is the absolute value of the difference between sum0 and sum1. This the best measurable way in finding a candidate solution because the goal for NPP is to find two disjoint subsets with the sum of each subset equalling each other, if possible.
 
 The GA operators have two operations, one point crossover and mutation. The crossover will produce two offspring. The function will take two binary strings and select a random point. The first offspring will have the binary string from the first parent from [0,breakpoint) and [breakpoint, Xn] , when Xn is the length of the encoded binary string, from the second parent. For the second offspring, it is a similar process but the unused section from the first and second parent is used instead. 
+
 Example: 
 Break point: 4
 Parent1: 1011010010
 Parent2: 1100110101
 Offspring1: 1011110101
 Offspring2: 1100010010
-Before the offspring becomes a
- part of the next generation, they could be mutated. The percentage of mutation is determined by how the program is run from the input argument. The default is 10% mutation. The mutation function takes in a single binary string and randomly picks one or more points to flip the bit and changes that bit’s indexed point that was randomly chosen from the binary string. So if the bit was 1, it would become 0 and 0 would become 1. To help add variety into the population and preserve heritability, the mutation is set to 10% as a default.
+
+Before the offspring becomes a part of the next generation, they could be mutated. The percentage of mutation is determined by how the program is run from the input argument. The default is 10% mutation. The mutation function takes in a single binary string and randomly picks one or more points to flip the bit and changes that bit’s indexed point that was randomly chosen from the binary string. So if the bit was 1, it would become 0 and 0 would become 1. To help add variety into the population and preserve heritability, the mutation is set to 10% as a default.
 
 The GA was closely modeled after the lecture notes (Julstrom 2018). The first generation of chromosomes are assigned random binary strings. This random generation of encoded candidate solutions does not have a seed. The population number can be set as an input parameter but the default is 100. 
 In selection of parents, the population is sorted by each chromosome’s fitness. Since the current population is sorted, the algorithm selects two chromosomes, which have similar fitnesses. Each set of parents create exactly two offspring and are not reused to create any other creation of offspring.
